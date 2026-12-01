@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050811">
+  <meta name="description" content="КРИСТАЛЛИТ — цифровое пространство автомеханики, программирования, кибербезопасности и музыки.">
+  <title>КРИСТАЛЛИТ | Digital Identity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="background-grid"></div>
+  <div class="glow glow-one"></div>
+  <div class="glow glow-two"></div>
+  <canvas id="matrix" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <a class="logo" href="#home" aria-label="Кристаллит — наверх">КРИСТАЛЛИТ<span>.</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
+    <nav id="mainNav">
+      <a href="#about">Личность</a>
+      <a href="#system">Система</a>
+      <a href="#music">Музыка</a>
+      <a href="#social">Контакты</a>
+    </nav>
+    <div class="status"><i></i> СИСТЕМА АКТИВНА</div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-orbit orbit-a"></div>
+      <div class="hero-orbit orbit-b"></div>
+      <div class="hero-content">
+        <div class="terminal-label"><span class="pulse-dot"></span> [ ИНИЦИАЛИЗАЦИЯ ЛИЧНОСТИ ]</div>
+        <p class="eyebrow">PERSONAL DIGITAL UNIVERSE / 2026</p>
+        <h1>КРИСТАЛЛИТ<span class="neon">.</span></h1>
+        <div class="typing-line"><span id="typing"></span><span class="cursor">_</span></div>
+        <p class="hero-description">
+          Я не ограничиваюсь одной ролью. Создаю, исследую, ремонтирую
+          и выражаю себя через технологии и музыку. Добро пожаловать в мой цифровой мир.
+        </p>
+        <div class="hero-buttons">
+          <a href="#system" class="button primary">ВОЙТИ В СИСТЕМУ <span>↗</span></a>
+          <a href="#music" class="button secondary">СЛУШАТЬ МУЗЫКУ</a>
+        </div>
+        <div class="hero-meta">
+          <span><b>01</b> / DIGITAL IDENTITY</span>
+          <span><b>02</b> / CREATIVE MIND</span>
+          <span><b>03</b> / ALWAYS LEARNING</span>
+        </div>
+      </div>
+      <div class="scroll-hint">ПРОКРУТИ ВНИЗ <span>↓</span></div>
+      <div class="hero-side-code">KRSTLLT // ONLINE<br>BUILD: 2026.12<br>ACCESS: GRANTED</div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="section-heading">
+        <div class="section-label">01 / МОЯ ЛИЧНОСТЬ</div>
+        <h2>Несколько миров.<br><span>Один человек.</span></h2>
+        <p class="section-description">Кристаллит — цифровая личность, в которой соединяются механика, технологии, кибербезопасность и музыка.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="card-top"><span class="card-icon">⚙</span><span class="card-index">ROLE_01</span></div>
+          <h3>Автомеханик</h3>
+          <p class="card-time">10:00 — 23:30</p>
+          <small>Ремонтирую машины и возвращаю им жизнь. Диагностика, механика и внимание к деталям.</small>
+          <div class="card-line"></div>
+        </article>
+        <article class="card featured">
+          <div class="card-top"><span class="card-icon">⌘</span><span class="card-index">ROLE_02</span></div>
+          <h3>Vibe coder</h3>
+          <p class="card-time">23:30 — 03:00</p>
+          <small>Программирование, технологии и изучение кибербезопасности. Исследую цифровой мир и создаю новое.</small>
+          <div class="card-line"></div>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="card-icon">♫</span><span class="card-index">ROLE_03</span></div>
+          <h3>Музыкант</h3>
+          <p class="card-time">03:30 — 05:00</p>
+          <small>Пишу тексты, создаю музыку и делюсь эмоциями. Звук — ещё один способ говорить.</small>
+          <div class="card-line"></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="system" class="section system-section">
+      <div class="section-heading">
+        <div class="section-label">02 / SYSTEM CORE</div>
+        <h2>Моя цифровая <span>среда.</span></h2>
+        <p class="section-description">Небольшой интерактивный терминал. Введи команду и посмотри, что умеет система.</p>
+      </div>
+      <div class="terminal-window">
+        <div class="terminal-bar">
+          <div class="window-dots"><i></i><i></i><i></i></div>
+          <span>KRISTALLIT_TERMINAL — bash</span>
+          <span class="terminal-lock">● SECURE CONNECTION</span>
+        </div>
+        <div class="terminal-body" id="terminalBody" aria-live="polite">
+          <p class="terminal-muted">KRISTALLIT OS [Version 2.026.12]</p>
+          <p>Цифровое пространство готово к работе.</p>
+          <p class="terminal-muted">Доступные команды: <b>help</b>, <b>about</b>, <b>skills</b>, <b>music</b>, <b>clear</b></p>
+          <div class="terminal-output" id="terminalOutput"></div>
+          <form id="terminalForm" class="terminal-input-row" autocomplete="off">
+            <label for="terminalInput"><span>guest@kristallit</span>:<b>~</b>$</label>
+            <input id="terminalInput" type="text" placeholder="введи команду..." spellcheck="false" aria-label="Команда терминала">
+            <button type="submit" aria-label="Выполнить команду">↵</button>
+          </form>
+        </div>
+      </div>
+      <div class="system-stats">
+        <div><span class="stat-value">ONLINE</span><span class="stat-label">STATUS</span></div>
+        <div><span class="stat-value">03</span><span class="stat-label">CORE ROLES</span></div>
+        <div><span class="stat-value">∞</span><span class="stat-label">CURIOSITY</span></div>
+      </div>
+    </section>
+
+    <section id="music" class="section">
+      <div class="section-heading">
+        <div class="section-label">03 / ЗВУКОВАЯ БИБЛИОТЕКА</div>
+        <h2>Моя <span>музыка.</span></h2>
+        <p class="section-description">Каждая композиция — отдельная история. Музыкальные проекты собраны здесь под именами Кристаллит и Comfort Bait.</p>
+      </div>
+      <div class="music-panel">
+        <div class="music-art"><div class="art-ring ring-one"></div><div class="art-ring ring-two"></div><div class="crystal">◆</div><span class="art-caption">SOUND / FORM_01</span></div>
+        <div class="music-info">
+          <span class="music-label">АРТИСТ / КРИСТАЛЛИТ</span>
+          <h3>Мои релизы</h3>
+          <p>Музыка, которая говорит за меня.</p>
+          <a href="https://creatormusic.ru/artist/kristallit" target="_blank" rel="noopener noreferrer">Открыть карточку артиста <span>↗</span></a>
+          <a href="https://creatormusic.ru/artist/comfort-bait" target="_blank" rel="noopener noreferrer">Посмотреть другие релизы <span>↗</span></a>
+        </div>
+        <div class="music-number">01<span> / AUDIO</span></div>
+      </div>
+      <div class="platforms">
+        <a href="https://creatormusic.ru/artist/kristallit" target="_blank" rel="noopener noreferrer">CREATOR MUSIC ↗</a>
+        <a href="https://music.yandex.ru/" target="_blank" rel="noopener noreferrer">ЯНДЕКС МУЗЫКА ↗</a>
+        <a href="https://vk.com/music" target="_blank" rel="noopener noreferrer">VK МУЗЫКА ↗</a>
+      </div>
+    </section>
+
+    <section class="section atmosphere">
+      <div class="section-heading">
+        <div class="section-label">04 / DIGITAL ATMOSPHERE</div>
+        <h2>Цифровая <span>тишина.</span></h2>
+        <p class="section-description">Оригинальная атмосферная мелодия, созданная прямо в браузере. Нажми play, чтобы включить синтезатор.</p>
+      </div>
+      <div class="player">
+        <div class="equalizer" id="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="player-copy"><span class="music-label">ORIGINAL SYNTH / 001</span><h3>Цифровая тишина</h3><p>АТМОСФЕРНЫЙ СИНТЕЗАТОР / ORIGINAL</p></div>
+        <button id="musicToggle" class="play-button" aria-label="Включить музыку" aria-pressed="false">▶</button>
+      </div>
+      <p class="hint" id="musicHint">Нажми кнопку, чтобы включить мелодию.</p>
+    </section>
+
+    <section id="social" class="section social-section">
+      <div class="section-heading">
+        <div class="section-label">05 / МОИ КОНТАКТЫ</div>
+        <h2>Найди меня <span>в сети.</span></h2>
+        <p class="section-description">Цифровые точки присутствия Кристаллита.</p>
+      </div>
+      <div class="social-list">
+        <a href="https://vk.com/id783582500" target="_blank" rel="noopener noreferrer"><span>ВКонтакте</span><span>VK / CONNECT ↗</span></a>
+        <a href="https://t.me/guliver1974" target="_blank" rel="noopener noreferrer"><span>Telegram</span><span>TELEGRAM / CONNECT ↗</span></a>
+        <a href="https://www.tiktok.com/@usermayfee" target="_blank" rel="noopener noreferrer"><span>TikTok</span><span>TIKTOK / CONNECT ↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="logo" href="#home">КРИСТАЛЛИТ<span>.</span></a>
+    <p>Создано в цифровом пространстве.</p>
+    <small>© 2026 КРИСТАЛЛИТ. Все права защищены.</small>
+    <div class="footer-code">END OF TRANSMISSION // KRSTLLT</div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
